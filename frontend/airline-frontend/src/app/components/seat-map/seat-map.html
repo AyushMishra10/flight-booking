@@ -1,0 +1,31 @@
+<div class="seat-map-container">
+  <h3>Select Your Seat — Flight {{ flight().flightNumber }}</h3>
+
+  @if (countdown() !== null) {
+    <div class="countdown">⏳ Seat hold expires in {{ formatCountdown() }}
+        <button class = "release-btn" (click)="releaseCurrentSeat()">Release Seat</button>
+    </div>
+  }
+
+  <div class="message {{ messageType() }}">{{ message() }}</div>
+
+  <div class="cabin">
+    @for (row of rows; track row) {
+      <div class="seat-row">
+        <span class="row-label">{{ row }}</span>
+        @for (col of columns; track col) {
+          <button class="seat {{ seatStatus(row, col) }}" (click)="onSeatClick(row, col)">
+            {{ row }}{{ col }}
+          </button>
+          @if (col === 'C') { <div class="aisle"></div> }
+        }
+      </div>
+    }
+  </div>
+
+  <div class="legend">
+    <span><span class="dot available"></span> Available</span>
+    <span><span class="dot mine"></span> Your hold</span>
+    <span><span class="dot taken"></span> Taken</span>
+  </div>
+</div>

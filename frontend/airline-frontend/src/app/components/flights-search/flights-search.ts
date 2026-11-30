@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 // Make sure this path matches your actual folder structure!
 import { Flights, FlightResponse } from '../../services/flights';
+import {SeatMap} from '../seat-map/seat-map'; 
 
 // Angular Material Imports
 import { MatCardModule } from '@angular/material/card';
@@ -21,7 +22,8 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     MatFormFieldModule,
     MatInputModule,
     MatButtonModule,
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
+    SeatMap
   ],
   templateUrl: './flights-search.html', // Adjust if your file is named differently
   styleUrl: './flights-search.css'
@@ -29,6 +31,11 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 export class FlightsSearchComponent {
   // 1. Explicitly tell TypeScript what we are injecting
   private flightService = inject(Flights);
+  selectedFlight = signal<FlightResponse | null>(null);
+
+    selectFlights(flight: FlightResponse): void {
+     this.selectedFlight.set(flight);
+    }
 
   // Signals with explicit types
   origin = signal<string>('KUL');

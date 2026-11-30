@@ -95,6 +95,25 @@
 
 .flight-price {
   text-align: right;
+}/* Group price + Select Seat button on the right */
+.flight-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Fix the "MYR150" spacing */
+.flight-price {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  justify-content: flex-end;
+}
+
+/* Highlight the flight the user picked */
+.flight-card.selected {
+  border-left-color: #2e7d32;
+  box-shadow: 0 4px 12px rgba(21, 101, 192, 0.25);
 }
 
 .flight-price .amount {
