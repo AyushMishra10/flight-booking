@@ -2,7 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 // Make sure this path matches your actual folder structure!
-import { Flights, FlightResponse } from '../../services/flights';
+import { Flights, FlightResponse, FareResponse } from '../../services/flights';
 import {SeatMap} from '../seat-map/seat-map'; 
 
 // Angular Material Imports
@@ -32,9 +32,11 @@ export class FlightsSearchComponent {
   // 1. Explicitly tell TypeScript what we are injecting
   private flightService = inject(Flights);
   selectedFlight = signal<FlightResponse | null>(null);
+  selectedFare = signal<FareResponse | null>(null);
 
-    selectFlights(flight: FlightResponse): void {
+    selectFlights(flight: FlightResponse, fare: FareResponse): void {
      this.selectedFlight.set(flight);
+     this.selectedFare.set(fare);
     }
 
   // Signals with explicit types

@@ -3,13 +3,21 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../environment';
 
+export interface FareResponse {
+  id: string;
+  fareType: 'LITE' | 'FLEX' | 'BUSINESS';
+  price: number;
+  baggageAllowanceKg: number;
+  isRefundable: boolean;
+}
+
 export interface FlightResponse {
   id: string;
   flightNumber: string;
   origin: string;
   destination: string;
   departureTime: string;
-  price: number;
+  fares: FareResponse[];
 }
 
 export interface SeatLockRequest{

@@ -33,37 +33,57 @@
   }
 
   <!-- ============ FLIGHT RESULTS ============ -->
-  @if (flights().length > 0 && !isLoading()) {
-    <div class="results-container">
-      @for (flight of flights(); track flight.id) {
-        <mat-card class="flight-card" [class.selected]="selectedFlight()?.id === flight.id">
-          <mat-card-content>
-
+@if (flights().length > 0 && !isLoading()) {
+  <div class="results-container">
+    <!-- OUTER LOOP: Iterate through Flights -->
+    @for (flight of flights(); track flight.id) {
+      <mat-card class="flight-card" [class.selected]="selectedFlight()?.id === flight.id">
+        <mat-card-content>
+          
+          <!-- Flight Header (Origin, Destination, Time) -->
+          <div class="flight-header">
             <div class="flight-details">
-              <span class="flight-number">{{ flight.flightNumber }}</span>
+              <span class="flight-number">Flight {{ flight.flightNumber }}</span>
               <span class="route">{{ flight.origin }} ➔ {{ flight.destination }}</span>
               <span class="time">{{ flight.departureTime | date:'short' }}</span>
             </div>
+          </div>
 
-            <div class="flight-actions">
-              <div class="flight-price">
-                <span class="currency">MYR</span>
-                <span class="amount">{{ flight.price }}</span>
+          <!-- INNER LOOP: Iterate through Fares for THIS flight -->
+          <div class="fares-row">
+            @for (fare of flight.fares; track fare.id) {
+              <div class="fare-card" [class.selected-fare]="selectedFare()?.id === fare.id">
+                
+                <h3 class="fare-type">{{ fare.fareType }}</h3>
+                
+                <div class="fare-price">
+                  <span class="currency">MYR</span>
+                  <span class="amount">{{ fare.price }}</span>
+                </div>
+
+                <ul class="fare-perks">
+                  <li>Baggage: {{ fare.baggageAllowanceKg }}kg</li>
+                  <li>{{ fare.isRefundable ? 'Refundable' : 'Non-refundable' }}</li>
+                </ul>
+
+                <!-- Pass BOTH flight and fare to the click handler -->
+                <button mat-stroked-button color="primary" (click)="selectFlights(flight, fare)">
+                  Select Seat
+                </button>
+
               </div>
-              <button mat-stroked-button color="primary" (click)="selectFlights(flight)">
-                Select Seat
-              </button>
-            </div>
+            }
+          </div>
 
-          </mat-card-content>
-        </mat-card>
-      }
-    </div>
-  }
+        </mat-card-content>
+      </mat-card>
+    }
+  </div>
+}
 
-  <!-- ============ SEAT MAP (appears after selecting a flight) ============ -->
-  @if (selectedFlight(); as f) {
-    <app-seat-map [flight]="f"></app-seat-map>
-  }
+<!-- Pass the selected flight to the seat map -->
+@if (selectedFlight(); as f) {
+  <app-seat-map [flight]="f"></app-seat-map>
+}
 
 </div>

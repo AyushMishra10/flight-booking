@@ -121,3 +121,74 @@
   font-weight: bold;
   color: #2e7d32;
 }
+
+/* Container for the fare cards - makes them sit side-by-side */
+.fares-row {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed #ccc;
+}
+
+/* Individual Fare Card styling */
+.fare-card {
+  flex: 1; /* Makes all cards share the available space equally */
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+  background: #fafafa;
+}
+
+.fare-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border-color: #1565c0;
+}
+
+.fare-card.selected-fare {
+  border: 2px solid #1565c0;
+  background: #e3f2fd;
+}
+
+.fare-type {
+  margin: 0 0 8px 0;
+  color: #1565c0;
+  text-transform: uppercase;
+  font-size: 0.9em;
+  letter-spacing: 1px;
+}
+
+.fare-price {
+  margin-bottom: 12px;
+}
+
+.fare-price .currency {
+  font-size: 1.2em;
+  vertical-align: top;
+  color: #666;
+}
+
+.fare-price .amount {
+  font-size: 2.5em;
+  font-weight: bold;
+  color: #333;
+}
+
+.fare-perks {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px 0;
+  font-size: 0.85em;
+  color: #666;
+  line-height: 1.6;
+}
+
+.flight-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
